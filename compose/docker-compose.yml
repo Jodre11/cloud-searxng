@@ -119,6 +119,12 @@ services:
       - SEARXNG_SECRET=${SEARXNG_SECRET_KEY}
       # general.contact_url; kept in .env so the address stays out of this public repo.
       - SEARXNG_CONTACT_URL=${SEARXNG_CONTACT_URL:?Set SEARXNG_CONTACT_URL in .env}
+      # Fallback for requests made without outgoing.proxies: the tracker_url_remover plugin fetches its ClearURLs
+      # rules at startup, before SearXNG has configured its networks, so that fetch went direct, failed (this
+      # network has no WAN), and was never retried. Engines pass their proxies explicitly, which take precedence.
+      - HTTPS_PROXY=http://gluetun-a:8888
+      - HTTP_PROXY=http://gluetun-a:8888
+      - NO_PROXY=localhost,127.0.0.1
     cap_drop:
       - ALL
     cap_add:
