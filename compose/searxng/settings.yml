@@ -360,9 +360,18 @@ engines:
   # Wikimedia's query service 403s a bare "SearXNG/<version>" User-Agent
   # (searxng #6454). Upstream's fix (#6870) appends `general.contact_url`, which
   # is now set, so the init SPARQL query is accepted.
+  #
+  # Out of category search since 2026-12-04: engine-health reported it DEAD
+  # (0/20 answered, 12 timeouts). Not a block: with timeout_limit=10, `!wd`
+  # answered in 1.8-9.6 s and timed out past 10 s, and a trivial SPARQL query
+  # took 2.3 s from outside the VPN. Upstream's 3 s timeout cannot hold that, and
+  # raising it would make every general search wait for the slowest SPARQL query.
+  # Wikipedia still supplies the infobox. `!wd` keeps a 10 s budget.
   - name: wikidata
     engine: wikidata
     inactive: false
+    disabled: true
+    timeout: 10.0
 
   # Default-settings engines we don't use that fail to init on this box and only
   # add startup log noise: ahmia/torch are Tor onion engines (no tor proxy here),
