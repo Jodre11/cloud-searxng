@@ -156,7 +156,8 @@ services:
         condition: service_healthy
 
   watchtower:
-    image: containrrr/watchtower:latest
+    # Maintained successor to containrrr/watchtower, which was archived in December 2025. It updates itself too.
+    image: nickfedor/watchtower:latest
     container_name: watchtower
     restart: unless-stopped
     environment:
@@ -164,7 +165,6 @@ services:
       - WATCHTOWER_SCHEDULE=0 0 4 * * *
       - WATCHTOWER_INCLUDE_STOPPED=true
       - WATCHTOWER_REVIVE_STOPPED=true
-      - DOCKER_API_VERSION=1.40
       - TZ=Europe/London
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
