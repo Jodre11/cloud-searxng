@@ -37,9 +37,11 @@ Tailscale (HTTPS)                  OCI VM.Standard.A1.Flex (ARM, 4 OCPU, 24 GB)
 Search traffic exits through a pool of three Gluetun HTTP-proxy containers, each pinned to a
 different Mullvad WireGuard exit. SearXNG's `outgoing.proxies` list round-robins across them, one
 exit per request (and per retry). Tailscale Serve provides auto-managed TLS certificates. Caddy
-reverse-proxies and strips identifying headers. Watchtower auto-updates container images daily
-at 04:00. On the host, unattended-upgrades installs Ubuntu and Docker updates and reboots at 03:00 when a kernel
-update needs it; Tailscale updates itself.
+reverse-proxies and strips identifying headers. Watchtower auto-updates the other
+container images daily at 04:00. Watchtower itself has root-equivalent access through the Docker socket, so it is
+pinned by digest: Dependabot proposes new versions, and `deploy.sh` applies them once merged. On the host,
+unattended-upgrades installs Ubuntu and Docker updates and reboots at 03:00 when a kernel update needs it; Tailscale
+updates itself.
 
 No ports are exposed to the public internet except SSH (port 22), which is intended to be removed
 once Tailscale SSH is confirmed working.

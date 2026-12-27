@@ -16,3 +16,17 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
+
+  # Watchtower only: it is pinned because it holds the Docker socket. Watchtower itself updates the other images.
+  # The cooldown leaves time for a bad release to be noticed and withdrawn.
+  - package-ecosystem: "docker-compose"
+    directory: "/compose"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "nickfedor/watchtower"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"

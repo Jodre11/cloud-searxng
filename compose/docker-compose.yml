@@ -156,10 +156,14 @@ services:
         condition: service_healthy
 
   watchtower:
-    # Maintained successor to containrrr/watchtower, which was archived in December 2025. It updates itself too.
-    image: nickfedor/watchtower:latest
+    # Maintained successor to containrrr/watchtower, which was archived in December 2025. The Docker socket gives
+    # this container root on the host, so it is pinned by digest and excluded from its own updates. Dependabot
+    # proposes new versions; after merging one, run scripts/deploy.sh.
+    image: nickfedor/watchtower:1.26.0@sha256:d73802645e00afd97d38318b2405879a1f6b44824f415bc72ffa03c06c8b1d05
     container_name: watchtower
     restart: unless-stopped
+    labels:
+      - com.centurylinklabs.watchtower.enable=false
     environment:
       - WATCHTOWER_CLEANUP=true
       - WATCHTOWER_SCHEDULE=0 0 4 * * *
