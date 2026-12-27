@@ -296,18 +296,23 @@ engines:
   #     mwmbl, cl0q, readerfunded, boardreader;
   #   metacrawler: the same System1 index as s1search, and it 403'd after one
   #     query.
+  #
+  # Disabled 2026-12-27: errored on 20 of 20 searches, HTTP 403. Not probed per
+  # exit. Still loaded, so `!xpr` re-tests it with one search.
   - name: xprivo
     inactive: false
-    disabled: false
+    disabled: true
 
   - name: keenable
     inactive: false
     disabled: false
 
-  # Was LOUD-blocked here in July; 25/25 on 2026-11-28.
+  # Was LOUD-blocked here in July; 25/25 on 2026-11-28. Disabled 2026-12-27:
+  # errored on 20 of 20 searches, timing out on its CAPTCHA challenge request.
+  # Not probed per exit. Still loaded, so `!mjk` re-tests it with one search.
   - name: mojeek
     inactive: false
-    disabled: false
+    disabled: true
 
   # Scored 25/25 but left out by choice: a Russian operator under Russian data
   # law. `inactive` so no query reaches it, not even by bang. yandex images and
