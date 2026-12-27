@@ -18,11 +18,13 @@ write_files:
     content: |
       [Service]
       TimeoutStartSec=1h
-  # Unattended-upgrades only takes Ubuntu origins by default; Docker comes from its own repo. Tailscale is kept
-  # current by its own auto-updater (runcmd below). 03:00 avoids Watchtower (04:00) and exit rotation (02/10/18).
+  # Unattended-upgrades only takes Ubuntu's release and security pockets by default, so add the -updates pocket
+  # (routine fixes and kernels) and Docker's own repo. Tailscale is kept current by its own auto-updater (runcmd
+  # below). 03:00 avoids Watchtower (04:00) and exit rotation (02/10/18).
   - path: /etc/apt/apt.conf.d/51custom-unattended-upgrades
     content: |
       Unattended-Upgrade::Origins-Pattern {
+          "origin=Ubuntu,archive=${distro_codename}-updates";
           "origin=Docker,archive=${distro_codename}";
       };
       Unattended-Upgrade::Automatic-Reboot "true";
